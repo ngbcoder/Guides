@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Step-by-step guides for all things tech.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={`${base}/`}>Guides</a>
+      <span class="tag">all things tech</span>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      Only modify devices you own. Laws and warranties vary by region, so check yours first.
+    </footer>
+  </body>
+</html>
